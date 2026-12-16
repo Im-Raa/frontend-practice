@@ -1,25 +1,45 @@
 export default function App() {
   return (
     <main style={styles.page}>
-      <TarjetaPresentacion />
+      <TarjetaPresentacion
+        person={{
+          name: "Raúl Bernal",
+          occupation: "Ingeniero en sistemas",
+          city: "Estado de México",
+          description: "Empezando a construir applicaciones",
+          src: "https://unavatar.io/apple-music/artist:cachirula",
+        }}
+      />
+      <TarjetaPresentacion
+        person={{
+          name: "Jos Mosk",
+          occupation: "Ingeniero en sistemas",
+          city: "Estado de México",
+          description: "Front-End Profesional",
+          src: "https://unavatar.io/apple-music/artist:cachirula",
+        }}
+      />
+      <TarjetaPresentacion
+        person={{
+          name: "Diego Mask",
+          occupation: "Ingeniero en sistemas",
+          city: "Estado de México",
+          description: "Back-End Profesional",
+          src: "https://unavatar.io/apple-music/artist:cachirula",
+        }}
+      />
     </main>
   );
 }
 
-function TarjetaPresentacion() {
+function TarjetaPresentacion({ person }) {
   return (
     <article style={styles.card}>
-      <img
-        src="https://unavatar.io/apple-music/artist:cachirula"
-        alt="Cachis"
-        style={styles.avatar}
-      />
-      <h1 style={styles.name}>Raúl Bernal</h1>
-      <p style={styles.occupation}>Ingeniero en sistemas</p>
-      <p style={styles.city}>Estado de México</p>
-      <p style={styles.description}>
-        Empezando a construir applicaciones jijiji
-      </p>
+      <img src={person.src} alt={person.name} style={styles.avatar} />
+      <h1 style={styles.name}>{person.name}</h1>
+      <p style={styles.occupation}>{person.occupation}</p>
+      <p style={styles.city}>{person.city}</p>
+      <p style={styles.description}>{person.description}</p>
     </article>
   );
 }
