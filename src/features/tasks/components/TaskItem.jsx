@@ -9,13 +9,28 @@ export function TaskItem({ task, onToggle, onDelete }) {
         justifyContent: "space-between",
         alignItems: "center",
         marginBottom: "8px",
-        textDecoration: task.completed ? "line-through" : "none",
       }}
     >
-      <span onClick={() => onToggle(task.id)} style={{ cursor: "pointer" }}>
-        {task.text}
-      </span>
-      <button type="button" onClick={() => onDelete(task.id)}>
+      <label
+        style={{
+          display: "flex",
+          alignItems: "center",
+          cursor: "pointer",
+          textDecoration: task.completed ? "line-through" : "none",
+        }}
+      >
+        <input
+          type="checkbox"
+          checked={task.completed}
+          onChange={() => onToggle(task.id)}
+        />
+        <span> {task.text} </span>
+      </label>
+      <button
+        type="button"
+        onClick={() => onDelete(task.id)}
+        aria-label={`Eliminar tarea ${task.text}`}
+      >
         Eliminar
       </button>
     </li>
