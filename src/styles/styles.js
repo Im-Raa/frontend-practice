@@ -1,20 +1,11 @@
-export function TarjetaPresentacion({ person }) {
-  return (
-    <article style={styles.card}>
-      <img src={person.src} alt={person.name} style={styles.avatar} />
-      <h1 style={styles.name}>{person.name}</h1>
-      <p style={styles.occupation}>{person.occupation}</p>
-      <p style={styles.city}>{person.city}</p>
-      <p style={styles.description}>{person.description}</p>
-    </article>
-  );
-}
 export const styles = {
   page: {
     minHeight: "100vh",
     display: "flex",
+    flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
+    gap: "32px",
     backgroundColor: "#f3f4f6",
     fontFamily: "system-ui, -apple-system, sans-serif",
     padding: "16px",
@@ -59,5 +50,14 @@ export const styles = {
     fontSize: "14px",
     lineHeight: "1.5",
     color: "#374151",
+  },
+  div: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "flex-start",
+    gap: "20px",
+    width: "100%",
+    maxWidth: "800px",
   },
 };
