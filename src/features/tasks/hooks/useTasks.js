@@ -2,6 +2,7 @@ import { useState } from "react";
 
 export function useTasks() {
   const [tasks, setTasks] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const addTask = (text) => {
     const newTask = {
@@ -25,5 +26,18 @@ export function useTasks() {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
   };
 
-  return { tasks, addTask, toggleTask, deleteTask };
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredTasks = tasks.filter((task) =>
+    task.text.toLowerCase().includes(normalizedQuery),
+  );
+
+  return {
+    tasks,
+    filteredTasks,
+    searchQuery,
+    setSearchQuery,
+    addTask,
+    toggleTask,
+    deleteTask,
+  };
 }
